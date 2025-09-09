@@ -23,11 +23,6 @@ class Client(object):
         self.name = name
 
     def call(self, method, args, ret_type, args_type):
-        if len(args) != len(args_type):
-            # This error does not occurr if a client code is correctly generated
-            message = "\"%s\" takes %d argument, but %d given" \
-                % (method, len(args_type), len(args))
-            raise TypeError(message)
 
         values = [self.name]
         for (v, t) in zip(args, args_type):
