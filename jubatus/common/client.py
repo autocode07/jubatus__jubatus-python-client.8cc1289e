@@ -12,10 +12,10 @@ def error_handler(e):
     if e == 1:
         raise UnknownMethod()
     elif e == 2:
+        raise msgpackrpc.error.RPCError(e)
+    else:
         # TODO(unno) we cannot get which arugment is illegal
         raise TypeMismatch()
-    else:
-        raise msgpackrpc.error.RPCError(e)
 
 class Client(object):
     def __init__(self, client, name):
