@@ -1,0 +1,11 @@
+jubatus/*
+!jubatus/common/
+*.egg-info
+*.egg
+*.pyc
+.coverage
+*.js
+*.xml
+*.json
+*~
+build/
