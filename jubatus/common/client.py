@@ -32,8 +32,6 @@ class Client(object):
         values = [self.name]
         for (v, t) in zip(args, args_type):
             values.append(t.to_msgpack(v))
-
-        future = self.client.call_async(method, *values)
         future.attach_error_handler(error_handler)
         ret = future.get()
 
