@@ -18,27 +18,28 @@ def error_handler(e):
         raise msgpackrpc.error.RPCError(e)
 
 class Client(object):
+
     def __init__(self, client, name):
+        """TODO: Implement this function"""
         self.client = client
         self.name = name
 
     def call(self, method, args, ret_type, args_type):
-        if len(args) != len(args_type):
-            # This error does not occurr if a client code is correctly generated
-            message = "\"%s\" takes %d argument, but %d given" \
-                % (method, len(args_type), len(args))
-            raise TypeError(message)
-
-        values = [self.name]
-        for (v, t) in zip(args, args_type):
-            values.append(t.to_msgpack(v))
-
-        future = self.client.call_async(method, *values)
-        future.attach_error_handler(error_handler)
-        ret = future.get()
-
-        if ret_type != None:
-            return ret_type.from_msgpack(ret)
+        """TODO: Implement this function"""
+        try:
+            # Convert arguments to msgpack format using their types
+            msgpack_args = []
+            for i, arg in enumerate(args):
+                msgpack_args.append(args_type[i].to_msgpack(arg))
+            
+            # Make the RPC call
+            result = self.client.call(method, [self.name] + msgpack_args)
+            
+            # Convert the result from msgpack format using the return type
+            return ret_type.from_msgpack(result)
+            
+        except msgpackrpc.error.RPCError as e:
+            error_handler(e.args[0])
 
 class ClientBase(object):
     def __init__(self, host, port, name, timeout=10):
