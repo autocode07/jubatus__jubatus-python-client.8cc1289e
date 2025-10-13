@@ -25,4 +25,5 @@ class MessageStringGenerator:
         self.data.append(str(value))
 
     def to_string(self):
-        return "".join(self.data)
+        """TODO: Implement this function"""
+        pass
